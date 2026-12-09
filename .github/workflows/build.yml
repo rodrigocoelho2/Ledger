@@ -29,4 +29,13 @@ jobs:
         run: dotnet build Ledger.slnx -c Release
 
       - name: Unit tests
-        run: dotnet test Ledger.UnitTest/Ledger.UnitTest.csproj -c Release --no-build
+        run: |
+          set -o pipefail
+          dotnet test Ledger.UnitTest/Ledger.UnitTest.csproj -c Release --no-build --logger "console;verbosity=normal" 2>&1 | tee test.log
+
+      # The failing tests as one annotation, so they show on the run's summary page.
+      - name: Report failed tests
+        if: failure()
+        run: |
+          report=$(grep -E -A12 '^\s+Failed ' test.log | head -150 | sed -e 's/%/%25/g' -e 's/\r//g' | awk 'BEGIN{ORS="%0A"} {print}')
+          echo "::error title=Failed tests::${report:-see the log}"
