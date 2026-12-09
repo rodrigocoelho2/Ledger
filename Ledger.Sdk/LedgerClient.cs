@@ -216,6 +216,11 @@ public sealed class LedgerClient(HttpClient httpClient)
     /// <returns>The month.</returns>
     public Task<string> OverviewCapSaveAsync(CapSaveRequest item) => PostAsync<string>("overview/cap", item);
 
+    /// <summary>Sets the monthly budget of a category, or removes it.</summary>
+    /// <param name="item">The category and the budget.</param>
+    /// <returns>The category key.</returns>
+    public Task<string> OverviewBudgetSaveAsync(BudgetSaveRequest item) => PostAsync<string>("overview/budget", item);
+
     // ----- Short-term rental -----
 
     /// <summary>A month of the rental: revenue, costs, margin, the booked nights and the year so far.</summary>

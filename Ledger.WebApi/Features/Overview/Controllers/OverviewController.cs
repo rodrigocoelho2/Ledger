@@ -56,4 +56,19 @@ internal sealed class OverviewController(
 
         return (await _overviewService.SaveCapAsync(item)).ToActionResult();
     }
+
+    /// <summary>Sets the monthly budget of a category, or removes it.</summary>
+    /// <param name="item">The category and the budget.</param>
+    /// <returns>The category key.</returns>
+    [HttpPost("budget")]
+    [ProducesResponseType<string>((int)HttpStatusCode.OK)]
+    [ProducesResponseType((int)HttpStatusCode.NotFound)]
+    [SwaggerOperation(Summary = "OverviewBudgetSave", OperationId = "OverviewBudgetSave")]
+    public async Task<ActionResult<string>> OverviewBudgetSaveAsync(BudgetSaveRequest item)
+    {
+        if (_logger.IsEnabled(LogLevel.Information))
+            _logger.LogInformation("OverviewBudgetSave [UserId={UserId}, Category={Category}]", item.UserId, item.Category);
+
+        return (await _overviewService.SaveBudgetAsync(item)).ToActionResult();
+    }
 }

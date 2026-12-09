@@ -70,6 +70,7 @@ internal sealed class Harness
         Entries = new MemoryEntryRepository(Store, time);
         Projects = new MemoryProjectRepository(Store, time);
         Caps = new MemoryCapRepository(Store);
+        Budgets = new MemoryBudgetRepository(Store);
         Settings = new MemorySettingRepository(Store);
         Users = new MemoryUserRepository(Store, time);
         BankLinks = new MemoryBankRepository(Store, time);
@@ -79,7 +80,7 @@ internal sealed class Harness
         BankService = new BankService(BankLinks, Accounts, Entries, Bank, Users, options, Clock, globalization);
         MonthService = new MonthService(Users, Entries);
         EntryService = new EntryService(Entries, Accounts, Projects, MonthService, Clock, globalization);
-        OverviewService = new OverviewService(Entries, Accounts, Projects, Caps, MonthService, Clock, globalization);
+        OverviewService = new OverviewService(Entries, Accounts, Projects, Caps, Budgets, MonthService, Clock, globalization);
         RentalService = new RentalService(Entries, Accounts, Projects, Clock, globalization);
         ProjectService = new ProjectService(Projects, Entries, Accounts, Clock, globalization);
         BackupService = new BackupService(Entries, Accounts, Projects, Caps, Clock, globalization);
@@ -126,6 +127,9 @@ internal sealed class Harness
 
     /// <summary>Gets the cap repository.</summary>
     public ICapRepository Caps { get; }
+
+    /// <summary>Gets the category budget repository.</summary>
+    public IBudgetRepository Budgets { get; }
 
     /// <summary>Gets the setting repository.</summary>
     public ISettingRepository Settings { get; }

@@ -19,6 +19,7 @@
     <Folder Include="StoredProcedures\" />
     <Folder Include="StoredProcedures\Accounts\" />
     <Folder Include="StoredProcedures\Banks\" />
+    <Folder Include="StoredProcedures\Budgets\" />
     <Folder Include="StoredProcedures\Caps\" />
     <Folder Include="StoredProcedures\Entries\" />
     <Folder Include="StoredProcedures\Projects\" />
@@ -34,6 +35,7 @@
     <Build Include="Tables\dbo.BankLink.sql" />
     <Build Include="Tables\dbo.Entry.sql" />
     <Build Include="Tables\dbo.MonthCap.sql" />
+    <Build Include="Tables\dbo.CategoryBudget.sql" />
     <Build Include="Tables\dbo.Project.sql" />
     <Build Include="Tables\dbo.Setting.sql" />
     <Build Include="Tables\dbo.User.sql" />
@@ -52,6 +54,8 @@
     <Build Include="StoredProcedures\Banks\dbo.BankLinkSynced.sql" />
     <Build Include="StoredProcedures\Caps\dbo.CapList.sql" />
     <Build Include="StoredProcedures\Caps\dbo.CapSave.sql" />
+    <Build Include="StoredProcedures\Budgets\dbo.BudgetList.sql" />
+    <Build Include="StoredProcedures\Budgets\dbo.BudgetSave.sql" />
     <Build Include="StoredProcedures\Entries\dbo.EntryAttachExternal.sql" />
     <Build Include="StoredProcedures\Entries\dbo.EntryDelete.sql" />
     <Build Include="StoredProcedures\Entries\dbo.EntryGet.sql" />

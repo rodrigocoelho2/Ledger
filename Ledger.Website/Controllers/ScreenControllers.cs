@@ -84,6 +84,28 @@ public sealed class OverviewController(LedgerClient apiClient, Lang lang, IOptio
 
         return await AnswerAsync(() => Api.OverviewCapSaveAsync(new CapSaveRequest { UserId = UserId, Month = month, Amount = cap }));
     }
+
+    /// <summary>Sets the monthly budget of a category, or removes it.</summary>
+    /// <param name="category">The category key.</param>
+    /// <param name="amount">The budget as typed (empty: none).</param>
+    /// <returns>Fine, or the messages to show.</returns>
+    [HttpPost("/budget")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Budget([FromForm] string? category, [FromForm] string? amount)
+    {
+        decimal? budget = null;
+        if (!string.IsNullOrWhiteSpace(amount))
+        {
+            if (!Amounts.TryParse(amount, out var parsed))
+            {
+                return Invalid("Amount", L.T("The budget must be a number.", "O orçamento tem de ser um número."));
+            }
+
+            budget = parsed;
+        }
+
+        return await AnswerAsync(() => Api.OverviewBudgetSaveAsync(new BudgetSaveRequest { UserId = UserId, Category = category, Amount = budget }));
+    }
 }
 
 /// <summary>

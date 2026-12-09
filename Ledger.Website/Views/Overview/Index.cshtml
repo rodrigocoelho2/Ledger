@@ -129,9 +129,50 @@
             {
                 <div class="stat-note">@L.T("A ceiling for what goes out this month", "Um limite para o que sai este mês")</div>
             }
+            @if (data.Budgets.Count == 0)
+            {
+                <div class="stat-note"><button type="button" class="text-btn" data-open="budget-dialog">@L.T("Budgets by category", "Orçamentos por categoria")</button></div>
+            }
         </div>
     </div>
 </section>
+
+@if (data.Budgets.Count > 0)
+{
+    <section class="panel rise rise-3">
+        <div class="panel-head">
+            <h2>@L.T("Category budgets", "Orçamentos por categoria")</h2>
+            <button type="button" class="text-btn" data-open="budget-dialog">@L.T("Add", "Adicionar")</button>
+        </div>
+        @foreach (var budget in data.Budgets)
+        {
+            var budgetColor = budget.Used >= 1m ? "var(--wine)" : budget.Used >= .8m ? "var(--brass)" : "var(--in)";
+            string budgetNote;
+            if (budget.Used >= 1m)
+            {
+                budgetNote = L.T($"{L.Money(budget.Spent - budget.Amount)} over", $"{L.Money(budget.Spent - budget.Amount)} acima");
+            }
+            else if (budget.Projected is { } pace && pace > budget.Amount)
+            {
+                budgetNote = L.T($"At this pace: {L.Money(pace, cents: false)} by the end of the month", $"A este ritmo: {L.Money(pace, cents: false)} no fim do mês");
+            }
+            else
+            {
+                budgetNote = L.T($"{L.Money(budget.Amount - budget.Spent)} left · {L.Percent(budget.Used)} used", $"Sobram {L.Money(budget.Amount - budget.Spent)} · {L.Percent(budget.Used)} usado");
+            }
+            <div class="rank-row">
+                <div class="rank-top">
+                    <a class="rank-name" href="/entries?month=@data.Month&scope=personal&category=@budget.Key" style="color:inherit"><span class="dot" style="background:@Categories.Color(budget.Key)"></span>@L.Category(budget.Key)</a>
+                    <span class="rank-value">@L.Money(budget.Spent, cents: false) <span class="share">@L.T("of", "de") @L.Money(budget.Amount, cents: false)</span></span>
+                </div>
+                <div class="track" role="img" aria-label="@L.Percent(budget.Used) @L.T("of the budget used", "do orçamento usado")"><i style="width:@Charts.Width100(budget.Used);background:@budgetColor"></i></div>
+                <div class="stat-note" style="color:@(budget.Used >= 1m || budget.Projected > budget.Amount ? budgetColor : "var(--faint)")">
+                    @budgetNote · <button type="button" class="text-btn" data-open="budget-dialog" data-set='{"category":"@budget.Key","amount":"@L.Input(budget.Amount)"}'>@L.T("change", "alterar")</button>
+                </div>
+            </div>
+        }
+    </section>
+}
 
 @if (empty)
 {
@@ -260,6 +301,31 @@ else
 </section>
 
 <partial name="_AccountDialog" />
+
+<dialog class="sheet" id="budget-dialog">
+    <form class="sheet-body" data-ajax action="/budget" method="post">
+        <div class="sheet-top">
+            <h2>@L.T("Category budget", "Orçamento da categoria")</h2>
+            <button type="button" class="icon-btn bare" data-close aria-label="@L.T("Close", "Fechar")">@Icons.Get("x")</button>
+        </div>
+        <p class="lead">@L.T("The most you'd like to spend in a category each month. It repeats every month; leave the amount empty to remove it.", "O máximo que gostavas de gastar numa categoria por mês. Repete-se todos os meses; deixa o valor vazio para o tirar.")</p>
+        <label class="field">
+            <span>@L.T("Category", "Categoria")</span>
+            <select name="category">
+                @foreach (var choice in Categories.For(EntryKind.Outflow, EntryScope.Personal).Where(static choice => !choice.OneOff))
+                {
+                    <option value="@choice.Key">@L.Category(choice.Key)</option>
+                }
+            </select>
+        </label>
+        <label class="field">
+            <span>@L.T("Budget for each month", "Orçamento por mês") (€)</span>
+            <input type="text" class="mono" name="amount" inputmode="decimal" placeholder="@L.Input(250m)" autocomplete="off" />
+        </label>
+        <div class="form-msg" hidden role="alert"></div>
+        <div class="form-foot"><button type="submit" class="btn primary">@L.T("Save", "Guardar")</button></div>
+    </form>
+</dialog>
 
 <dialog class="sheet" id="cap-dialog">
     <form class="sheet-body" data-ajax action="/cap" method="post">

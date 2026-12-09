@@ -3,6 +3,25 @@ using Ledger.WebApi.Features.Entries.Models.DTOs;
 
 namespace Ledger.WebApi.Features.Overview.Models.DTOs;
 
+/// <summary>The monthly budget of a category and how the month is going against it.</summary>
+public sealed class BudgetDTO
+{
+    /// <summary>Gets or sets the category key.</summary>
+    public string Key { get; set; } = string.Empty;
+
+    /// <summary>Gets or sets the budget for the month.</summary>
+    public decimal Amount { get; set; }
+
+    /// <summary>Gets or sets what went out in the category this month.</summary>
+    public decimal Spent { get; set; }
+
+    /// <summary>Gets or sets how much of the budget is spent (1 = all of it).</summary>
+    public decimal Used { get; set; }
+
+    /// <summary>Gets or sets what the month would end at if spending kept this pace (only for the month in progress).</summary>
+    public decimal? Projected { get; set; }
+}
+
 /// <summary>One slice of money: a category and what it added up to.</summary>
 public sealed class FlowPartDTO
 {
@@ -86,6 +105,9 @@ public sealed class OverviewDTO
     /// <summary>Gets or sets how much of the cap is spent (1 = all of it; null: no cap).</summary>
     public decimal? CapUsed { get; set; }
 
+    /// <summary>Gets or sets the categories with a monthly budget, the most used first.</summary>
+    public List<BudgetDTO> Budgets { get; set; } = [];
+
     /// <summary>Gets or sets the months around this one, oldest first, for the month strip.</summary>
     public List<MonthNetDTO> Months { get; set; } = [];
 
@@ -163,5 +185,18 @@ public sealed class CapSaveRequest
     public string? Month { get; set; }
 
     /// <summary>Gets or sets the cap (empty or zero: none).</summary>
+    public decimal? Amount { get; set; }
+}
+
+/// <summary>Sets the monthly budget of a category, or removes it.</summary>
+public sealed class BudgetSaveRequest
+{
+    /// <summary>Gets or sets the user.</summary>
+    public string? UserId { get; set; }
+
+    /// <summary>Gets or sets the category key (a personal outflow).</summary>
+    public string? Category { get; set; }
+
+    /// <summary>Gets or sets the budget (empty or zero: none).</summary>
     public decimal? Amount { get; set; }
 }

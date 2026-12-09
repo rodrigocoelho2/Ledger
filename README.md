@@ -47,6 +47,9 @@
   hollow). Tap one to open it; the arrows walk further back.
 - **Net worth** across every account, the **savings rate**, and an optional **spending cap** for the month — the meter
   turns brass from 80% and wine once it's passed.
+- **Category budgets**: give any personal outflow category a monthly budget (it repeats every month). Each one gets
+  its own bar with the same colours as the cap, what's left, and in the month in progress where it would end at this
+  pace. Set them from *Budgets by category* under the cap.
 - **Where the month went**: a flow (Sankey) from every source of income on the left to everything it paid for on the
   right, each ribbon as thick as its amount; what was left over is the last ribbon. A month that spent more than came
   in shows *"From your balance"* on the left instead, so both sides always add up.

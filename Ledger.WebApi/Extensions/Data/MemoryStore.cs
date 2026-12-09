@@ -55,6 +55,9 @@ internal sealed class MemoryLedger
     /// <summary>Gets the spending caps, by the first day of the month.</summary>
     public Dictionary<DateOnly, decimal> Caps { get; } = [];
 
+    /// <summary>Gets the monthly budgets, by category key.</summary>
+    public Dictionary<string, decimal> Budgets { get; } = new(StringComparer.Ordinal);
+
     /// <summary>Gets the values of the accounts valued elsewhere, by account and day.</summary>
     public Dictionary<(Guid Account, DateOnly Day), decimal> Values { get; } = [];
 

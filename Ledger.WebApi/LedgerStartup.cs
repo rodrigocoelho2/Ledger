@@ -80,6 +80,7 @@ internal static class LedgerStartup
             services.AddSingleton<IProjectRepository, MemoryProjectRepository>();
             services.AddSingleton<IEntryRepository, MemoryEntryRepository>();
             services.AddSingleton<ICapRepository, MemoryCapRepository>();
+            services.AddSingleton<IBudgetRepository, MemoryBudgetRepository>();
             services.AddSingleton<IBankRepository, MemoryBankRepository>();
         }
         else
@@ -91,6 +92,7 @@ internal static class LedgerStartup
             services.AddSingleton<IProjectRepository, ProjectRepository>();
             services.AddSingleton<IEntryRepository, EntryRepository>();
             services.AddSingleton<ICapRepository, CapRepository>();
+            services.AddSingleton<IBudgetRepository, BudgetRepository>();
             services.AddSingleton<IBankRepository, BankRepository>();
         }
 
