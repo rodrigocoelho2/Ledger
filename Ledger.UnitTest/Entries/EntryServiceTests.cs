@@ -82,7 +82,7 @@ public sealed class EntryServiceTests
         var lunch = (await harness.EntryService.QuickAsync(user, "12,40 almoço")).Result!;
         Assert.True(lunch.Understood);
         Assert.Equal(12.40m, lunch.Amount);
-        Assert.Equal("groceries", lunch.Category);
+        Assert.Equal("eating-out", lunch.Category);
         Assert.Equal("Meal card", lunch.AccountName);
         Assert.False(lunch.Remembered);
 
